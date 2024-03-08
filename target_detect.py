@@ -8,7 +8,7 @@ import win32gui
 import win32con
 import torch
 import numpy as np
-
+import pathlib
 from aim_functions.verify_args import verify_args
 from utils.general import non_max_suppression, scale_coords, xyxy2xywh
 from utils.augmentations import letterbox
@@ -17,11 +17,14 @@ import argparse
 import time
 import os
 from simple_pid import PID
+
+temp = pathlib.PosixPath
+pathlib.PosixPath = pathlib.WindowsPath
 parser = argparse.ArgumentParser()
-parser.add_argument('--model-path', type=str, default="weights\\new_set_best_v1.pt", help='Model address path')
+parser.add_argument('--model-path', type=str, default="weights\\bestv2.pt", help='Model address path')
 parser.add_argument('--imgsz', type=int, default=640, help='Same imgsz as model training')
-parser.add_argument('--conf-thres', type=float, default=0.4, help='Confidence threshold')
-parser.add_argument('--iou-thres', type=float, default=0.45, help='IOU ratio threshold')
+parser.add_argument('--conf-thres', type=float, default=0.6, help='Confidence threshold. Default:0.5')
+parser.add_argument('--iou-thres', type=float, default=0.5, help='IOU ratio threshold, Default: 0.5')
 parser.add_argument('--use-cuda', type=bool, default=True, help='Use cuda (true default)') 
 
 parser.add_argument('--show-window', type=bool, default=True, help='Whether to display real-time detection window(debug: set to True, dont close window, will cause crash)')#false 
