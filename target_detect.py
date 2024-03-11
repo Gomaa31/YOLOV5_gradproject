@@ -18,6 +18,7 @@ import time
 import os
 from simple_pid import PID
 
+
 temp = pathlib.PosixPath
 pathlib.PosixPath = pathlib.WindowsPath
 parser = argparse.ArgumentParser()
@@ -27,23 +28,23 @@ parser.add_argument('--conf-thres', type=float, default=0.6, help='Confidence th
 parser.add_argument('--iou-thres', type=float, default=0.5, help='IOU ratio threshold, Default: 0.5')
 parser.add_argument('--use-cuda', type=bool, default=True, help='Use cuda (true default)') 
 
-parser.add_argument('--show-window', type=bool, default=True, help='Whether to display real-time detection window(debug: set to True, dont close window, will cause crash)')#false 
+parser.add_argument('--show-window', type=bool, default=True, help='Whether to display real-time detection window(debug: set to True, DO NOT close window, will cause crash)')#false 
 parser.add_argument('--top-most', type=bool, default=True, help='Whether to keep window on top')
 parser.add_argument('--resize-window', type=float, default=0.5, help='Zoom window size')
 parser.add_argument('--thickness', type=int, default=5, help='Border thickness must be >1, for resize-window')
 parser.add_argument('--show-fps', type=bool, default=False, help='Whether to display the fps (false by default)')
-parser.add_argument('--show-label', type=bool, default=False, help='Whether to display labels')
+parser.add_argument('--show-label', type=bool, default=True, help='Whether to display labels')
 
 parser.add_argument('--use_mss', type=str, default=False, help='To use mss to take screenshots, set to False, to use win32 to take screenshots set to True')
 
 parser.add_argument('--region', type=tuple, default=(0.9, 0.9), help='Detection Range for window, sets x-axis and y-axis respectively; (1.0, 1.0) for full screen detection; The smaller the value the smaller detection range; Center of the screen is the detection center')
 
-parser.add_argument('--hold-lock', type=bool, default=True, help='Lock mode:True means clicking and holding MSB, False means switching')
+parser.add_argument('--hold-lock', type=bool, default=False, help='Lock mode:True means clicking and holding MSB, False means switching')
 parser.add_argument('--lock-sen', type=float, default=3, help='Lock amlitude coefficient: in-game sensistivity; Recommended to not adjust')
 parser.add_argument('--lock-smooth', type=float, default=4.5, help='Lock smoothing coefficent; The larger the more smooth')
-parser.add_argument('--lock-button', type=str, default='x2', help='Lock Button (only supports mouse button)')
-parser.add_argument('--head-first', type=bool, default=False, help='Choose to prioritize aiming')
-parser.add_argument('--lock-tag', type=list, default=[0,1], help='Corresponding Label: CT for 0, or T for 1(for different models this must be changed)')
+parser.add_argument('--lock-button', type=str, default='middle', help='Lock Button (only supports mouse button)')
+parser.add_argument('--head-first', type=bool, default=True, help='Choose to prioritize aiming; false')
+parser.add_argument('--lock-tag', type=list, default=[0,1], help='Corresponding Label: T for 0, or CT for 1(for different models this must be changed)') 
 parser.add_argument('--lock-choice', type=list, default=[1], help='Target selection: decide which target to pick and select from tags')
 
 args = parser.parse_args()
@@ -98,7 +99,7 @@ def on_click(x, y, button, pressed):
         if args.hold_lock:
             if pressed:
                 lock_mode = True
-                print('locking...')
+                print('lock mode on')
             else:
                 lock_mode = False
                 print('lock mode off')
@@ -106,6 +107,150 @@ def on_click(x, y, button, pressed):
             if pressed:
                 lock_mode = not lock_mode
                 print('lock mode', 'on' if lock_mode else 'off')
+
+
+#getter/setter methods for variables
+#args -> model_path, imgsz, conf_thres, use_cuda, show_window, top_most, resize_window, thickness, show_fps, show_label, use_mss, 
+#        region, hold_lock, lock_sen, lock_smooth, lock_button, head_first, lock_tag, lock_choice
+    
+def getModelPath():
+    return args.model_path
+
+def setModelPath(model_path):
+    args.model_path = model_path
+    print("New Model Path set to:", args.model_path)
+
+def getImgsz():
+    return args.imgsz
+
+def setImgsz(val):
+    args.imgsz = val 
+    print("New Image Size set to:", args.imgsz)
+
+def getConfThres():
+    return args.conf_thres
+
+def setConfThres(conf_thres):
+    args.conf_thres = conf_thres
+    print("New Confidence threshold set to:", args.conf_thres)
+
+def getUseCuda():
+    return args.use_cuda
+
+def setUseCuda(use_cuda):
+    args.use_cuda = use_cuda
+    print("New use cuda value:", args.use_cuda)
+
+#window options, grouped for simplicity
+def getWindowSettings():
+    return args.show_window, args.top_most, args.resize_window,  args.thickness
+
+def setWindowSettings(show_window, top_most, resize_window, thickness):
+    args.show_window = show_window
+    args.top_most = top_most
+    args.resize_window = resize_window
+    args.thickness = thickness
+
+def getShowWindow():
+    return args.show_window
+
+def setShowWindow(show_window):
+    args.show_window = show_window
+    print("New value show window:", args.show_window)
+
+def getTopMost():
+    return args.top_most
+
+def setTopMost(top_most):
+    args.top_most = top_most
+    print("New value for top most:", args.top_most)
+
+def getResizeWindow():
+    return args.resize_window
+
+def setResizeWindow(resize_window):
+    args.resize_window = resize_window
+    print("New window size:", args.resize_window)
+
+def getThickness():
+    return args.thickness
+
+def setThickness(thickness):
+    args.thickness = thickness
+    print("New window border thickness is:", args.thickness)
+
+#grouped for simplicity
+def getShowInfo():
+    return args.show_fps, args.show_label
+
+def setShowInfo(show_fps, show_label):
+    args.show_fps = show_fps
+    args.show_label = show_label
+    print("New value for show fps:", args.show_fps)
+    print("New value for show label:", args.show_label)
+
+def getUseMss():
+    return args.use_mss
+
+def setUseMss(use_mss):
+    args.use_mss = use_mss
+    print("New value for Use MSS:", args.use_mss)
+
+def getRegion():
+    return args.region
+
+def setRegion(region):
+    args.region = region
+    print("New region size is:". args.region)
+
+def getHoldLock():
+    return args.hold_lock
+
+def setHoldLock(hold_lock):
+    args.hold_lock = hold_lock
+    print("New hold lock value:", args.hold_lock)
+
+def getLockSen():
+    return args.lock_sen
+
+def setLockSen(lock_sen):
+    args.lock_sen = lock_sen
+    print("New lock sensitivity is:", args.lock_sen)
+
+def getLockSmooth():
+    return args.lock_smooth
+
+def setLockSmooth(lock_smooth):
+    args.lock_smooth = lock_smooth
+    print("New Lock smoothing coefficient is:", args.lock_smooth)
+
+def getLockButton():
+    return args.lock_button
+
+def setLockButton(lock_button):
+    args.lock_button = lock_button
+    print("New lock button is:", args.lock_button)
+
+def getHeadFirst():
+    return args.head_first
+
+def setHeadFirst(head_first):
+    args.head_first = head_first
+    print("Head first set to:", args.head_first)
+
+def getLockTag():
+    return args.lock_tag
+
+def setLockTag(lock_tag):
+    args.lock_tag = lock_tag
+    print("New tags are:", args.lock_tag)
+
+def getLockChoice():
+    return args.lock_choice
+
+def setLockChoice(lock_choice):
+    args.lock_choice = lock_choice
+    print("New lock choice (new target choice):", args.lock_choice)
 
 listener = pynput.mouse.Listener(on_click=on_click)
 listener.start()
@@ -115,6 +260,9 @@ if(args.show_window == True):
     print('Window layer on')
 t0 = time.time()
 cnt = 0
+#tests for getters/setters
+setModelPath("csgo_2lab_v5.0_640_4500.pic.pt")
+print(getModelPath())
 
 while True:
 
