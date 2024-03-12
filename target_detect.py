@@ -133,6 +133,13 @@ def getConfThres():
 def setConfThres(conf_thres):
     args.conf_thres = conf_thres
     print("New Confidence threshold set to:", args.conf_thres)
+    
+def getIOUThres():
+    return args.iou_thres
+
+def setIOUThres(iou_thres):
+    args.iou_thres = iou_thres
+    print("New IOU threshold is:", args.iou_thres)
 
 def getUseCuda():
     return args.use_cuda
