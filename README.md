@@ -1,4 +1,3 @@
-@@ -0,0 +1,49 @@
 This project aims to allow users to easily identify objects within video games using YOLOv5 to accomplish this. First download/clone the repostitory, then you weill need to install a virtual environment (I personally used Anaconda with Python=3.10.1) .
 It is also recommended to use a Nvidia Graphics Card (in order to use CUDA(v12.1) for running the AI model). NOTE: A Nvidia graphics card is not required but will increase the performance of the AI significantly. 
 In addition, you will also need to install the following Python Libraries(into your virtual environment since thats where the code will run):
